@@ -3,12 +3,12 @@ import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAt5bXumzCwDQixJeCqV8y_UyZ1sBhboUE",
-  authDomain: "allecoomers.firebaseapp.com",
-  projectId: "allecoomers",
-  storageBucket: "allecoomers.firebasestorage.app",
-  messagingSenderId: "564399214151",
-  appId: "1:564399214151:web:248f7e219bd21ca776ab62"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyAt5bXumzCwDQixJeCqV8y_UyZ1sBhboUE",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "allecoomers.firebaseapp.com",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "allecoomers",
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "allecoomers.firebasestorage.app",
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "564399214151",
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:564399214151:web:248f7e219bd21ca776ab62"
 };
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
